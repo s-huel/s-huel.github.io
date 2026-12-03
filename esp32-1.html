@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Log 1: ESP32-CAM | Devlog</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">
+      <span class="icon">&#9881;</span> DEVLOG
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">← Back to Home</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <article class="card article-detail">
+      
+      <header class="article-header">
+        <span class="post-date">17/11/2026</span>
+        <h1>Project ESP32 / 1: Setting Up & Flashing the ESP32-CAM</h1>
+        
+        <div class="post-tags" style="margin-top: 1rem;">
+          <span class="tag">Project</span>
+          <span class="tag">Microcontrollers</span>
+          <span class="tag">Software / Firmware</span>
+        </div>
+      </header>
+
+      <hr>
+
+      <section class="article-content">
+        <h2>Project Context & My Role</h2>
+        <p>
+          For our semester robot project, my team wants to implement facial recognition. Since I am primarily responsible for the <strong>embedded systems</strong> side of the project, my first milestone is getting our camera module operational, streaming video, and prepared to communicate with our robot's main controller.
+        </p>
+
+        <h2>Hardware Architecture & Component Breakdown</h2>
+        <p>
+          Before wiring anything together, I inventoried the hardware kit and mapped out how the components interact:
+        </p>
+        <ul>
+          <li><strong>ESP32-CAM (with OV2640 Camera):</strong> I learned that the ESP32-CAM is not a passive camera sensor that plugs directly into a Raspberry Pi Pico's GPIO pins—it is its own standalone microcontroller with built-in Wi-Fi and Bluetooth.</li>
+          <li><strong>ESP32-CAM-MB Programmer Shield:</strong> A base shield with a Micro-USB port and physical <code>IO0</code> and <code>RST</code> buttons used specifically for flashing firmware and reading serial logs from my PC.</li>
+          <li><strong>Keyestudio Breadboard Power Supply:</strong> A dedicated 5V/3.3V power module meant for running the ESP32-CAM off the computer (e.g., on the robot), since the camera draws sharp current spikes during Wi-Fi and image capture.</li>
+          <li><strong>Planned System Flow:</strong> Because full on-device facial recognition is heavy on RAM for a standard microcontroller, my plan is to run the camera stream/detection on the ESP32-CAM and pass data via Wi-Fi or UART (TX/RX) to our Raspberry Pi Pico.</li>
+        </ul>
+
+        <div class="article-image-container">
+          <img src="images/esp32cam.jpg" alt="ESP32-CAM seated on the ESP32-CAM-MB programmer shield connected via Micro-USB" class="article-img">
+          <span class="img-caption">Figure 1: The ESP32-CAM mounted on the Micro-USB programmer shield during initial flashing tests.</span>
+        </div>
+
+        <h2>Software Setup & First Firmware Upload</h2>
+        <p>
+          To get a baseline video stream running, I configured my development environment from scratch:
+        </p>
+        <ul>
+          <li><strong>Arduino IDE & ESP32 Core:</strong> I added the Espressif board manager URL, installed the esp32 board package, and selected the <strong>AI Thinker ESP32-CAM</strong> target on COM9.</li>
+          <li><strong>C++ Firmware Configuration:</strong> Using the CameraWebServer C++ example, I enabled CAMERA_MODEL_AI_THINKER in board_config.h and configured the 2.4 GHz Wi-Fi credentials so the board could host a local MJPEG video stream. I also organized the sketch structure so I can cleanly push the .ino and header files to our team's GitLab repository via VS Code.</li>
+        </ul>
+
+        <h2>Troubleshooting & Current Blockers</h2>
+        <p>
+          Getting the code onto the board and reading its output required several rounds of hardware debugging:
+        </p>
+        <ul>
+          <li><strong>Connection Timeouts (exit status 2):</strong> Initially, esptool failed with <em>"No serial data received"</em>. I verified that COM9 belonged to the shield, noticed the ESP32-CAM pins weren't seated flush inside the shield's header socket, and learned how to trigger bootloader mode manually using the IO0 and RST buttons during upload.</li>
+          <li><strong>First Successful Flash:</strong> After re-seating the board properly, the firmware compiled (33% program storage) and uploaded cleanly, ending with Hard resetting via RTS pin.</li>
+          <li><strong>Serial Monitor & Brownout Issues:</strong> Even after matching the Serial Monitor to 115200 baud, I got no startup logs and noticed the white onboard flash LED triggering repeatedly whenever I reconnected the cable—a sign of voltage drops (brownouts) or a stuck reset/boot state. When I tried uploading a minimal BOOT_OK serial test sketch, the connection timed out again before I wrapped up for the day.</li>
+        </ul>
+
+        <div class="learned-box">
+          <h3>What I Personally Did & Learned</h3>
+          <ul>
+            <li><strong>System Architecture:</strong> I researched and determined how the ESP32-CAM and Raspberry Pi Pico should split responsibilities instead of treating the camera as a basic sensor.</li>
+            <li><strong>Embedded C++ & Tooling:</strong> I set up the Espressif toolchain from scratch, configured pin definitions for the OV2640 sensor, and structured the project files for GitLab version control.</li>
+            <li><strong>Hardware Bootloaders & Power Stability:</strong> I learned how ESP32 bootloader pins (IO0/RST) work during flashing, why baud rates (115200) must match between code and monitor, and how sensitive the ESP32-CAM is to unstable USB power.</li>
+          </ul>
+        </div>
+
+        <h2>Next Steps</h2>
+        <p>
+          Next session, I will bypass weak USB power by wiring the ESP32-CAM to the 5V rail of the Keyestudio Breadboard Power Supply (with shared GND), re-verify pin contact on the programmer shield, and run the minimal serial test first to get a stable IP address for the camera stream.
+        </p>
+      </section>
+
+    </article>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 - Devlog Serena Huel</p>
+  </footer>
+
+</body>
+</html>
