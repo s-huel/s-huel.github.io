@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hardware 104 | Devlog</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">
+      <a href="index.html">
+        <span class="icon">&#9881;</span> DEVLOG
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Back to Home</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <article class="card article-detail">
+      
+      <header class="article-header">
+        <span class="post-date">12/11/2026</span>
+        <h1>Hardware 104: Reverse Engineering the Harry Potter Bitzee</h1>
+        
+        <div class="post-tags">
+          <span class="tag">Reverse Engineering</span>
+          <span class="tag">Electronics & Circuits</span>
+          <span class="tag">Software / Firmware</span>
+        </div>
+      </header>
+
+      <hr>
+
+      <section class="article-content">
+        <h2>Overview & Constraints</h2>
+        <p>
+          For the Hardware 104 workshop, I chose to reverse engineer a brand-new <strong>Harry Potter Bitzee</strong> interactive digital pet. Since I just got it as a gift and the hinge mechanism is pretty delicate, opening the plastic shell was not an option.
+        </p>
+        <p>
+          Instead, I did a <strong>black-box investigation</strong>. By testing how the toy reacts to different inputs, recording it in slow-motion, and digging through manuals, patents, and online teardowns, I was able to map out what is going on inside without touching a screwdriver.
+        </p>
+
+        <h2>The Slow-Motion Discovery</h2>
+        <p>
+          At first glance, the Bitzee looks like it projects a floating hologram inside the pod. To see what was really happening, I filmed the display at <strong>240fps slow-motion</strong> on my phone.
+        </p>
+        <p>
+          In slow-motion, the trick becomes obvious: there is no actual screen. Instead, a small motor rapidly flaps a flexible strip with a single vertical row of RGB LEDs back and forth. Because the LEDs blink in sync with the movement, our eyes blend the flashes together into a solid 2D character. This effect is called <strong>Persistence of Vision (POV)</strong>.
+        </p>
+
+        <div class="article-image-container">
+          <img src="images/bitzee-harry.jpg" alt="Harry on the Bitzee" class="article-img">
+          <img src="images/bitzee-moon.jpg" alt="Moon on the Bitzee" class="article-img">  
+          <video class="article-img" controls autoplay loop muted playsinline>
+            <source src="images/bitzee-slowmo.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <span class="img-caption">240fps slow-motion video showing the single vertical LED strip sweeping back and forth.</span>
+        </div>
+
+        <h2>Suspected Internal Components</h2>
+        <p>
+          By combining my slow-motion test with the features in the user manual and existing teardown threads online, I put together a list of the main parts inside:
+        </p>
+        <ul>
+          <li><strong>Main Chip (Sunplus / Generalplus unSP):</strong> A low-cost 16-bit microcontroller commonly used in talking toys. It handles the game logic, sound effects, and the exact timing for the motor and LEDs.</li>
+          <li><strong>Flexible LED Strip:</strong> A single vertical row of RGB LEDs mounted on a bendable circuit strip that creates the floating image.</li>
+          <li><strong>Small DC Motor:</strong> Rapidly flaps the LED strip back and forth, which also causes the quiet buzzing sound you hear while playing.</li>
+          <li><strong>Position Sensor:</strong> A small sensor (optical or magnetic) that tells the chip the exact position of the flapping strip so the LEDs flash at the right moment.</li>
+          <li><strong>Touch Sensor on the Strip:</strong> Detects when you press your finger against the moving display to pet characters or select icons.</li>
+          <li><strong>Motion Sensor (Accelerometer):</strong> Tracks tilting, shaking, lifting, and wand-waving gestures during mini-games.</li>
+          <li><strong>Capacitive Swipe Bar & Hinge Switch:</strong> Copper pads under the front plastic detect finger swipes, while a small switch in the hinge wakes the toy up when you open the lid.</li>
+          <li><strong>Power Supply:</strong> 3 AA batteries (4.5V total) to power the motor, LEDs, and speaker.</li>
+        </ul>
+
+        <h2>Key Takeaways</h2>
+        <ul>
+          <li><strong>Timing is Everything:</strong> If the LEDs flash just a fraction of a second too early or too late compared to the motor movement, the image looks warped. The manual even includes a hidden screen adjustment mode so users can realign the timing.</li>
+          <li><strong>Clever Low-Cost Engineering:</strong> Instead of using an expensive transparent display, the designers combined a cheap motor, one row of LEDs, and smart timing code to create a cool 3D-like effect.</li>
+        </ul>
+
+        <div class="learned-box">
+          <h3>My Specific Role & What I Learned</h3>
+          <ul>
+            <li><strong>Testing Without Opening Hardware:</strong> I learned that you do not always need to take a device apart to understand it. Simple tools like a slow-motion camera can reveal hidden mechanical tricks.</li>
+            <li><strong>How Sensors & Motors Sync Up:</strong> Exploring the calibration feature helped me understand how firmware uses sensor feedback to keep moving parts and lights perfectly timed.</li>
+            <li><strong>Finding Hardware Info Online:</strong> I learned how to combine user manuals, patents, and community forums to figure out what chips and sensors are inside a closed product.</li>
+          </ul>
+        </div>
+
+        <h2>Sources</h2>
+        <ul>
+          <li>
+            <a href="https://www.reddit.com/r/AskElectronics/comments/1bh0vg0/does_bitzee_pcb_can_be_debugged_or_resetted/" target="_blank" rel="noopener noreferrer">Reddit r/AskElectronics: Bitzee PCB & Firmware Thread</a>
+          </li>
+          <li>
+            <a href="https://cdn.prod.website-files.com/64148f40b7ac5b4d987032a0/684b2eb2b38ffd4a99ff0e28_T22046_0001_20151335_GML_PTW_R1%20(BIT_Wizardingworld_F25)_EN.pdf" target="_blank" rel="noopener noreferrer">Spin Master: Wizarding World Bitzee Official Manual (PDF)</a>
+          </li>
+          <li>
+            <a href="https://patents.google.com/patent/US20180200618A1/en" target="_blank" rel="noopener noreferrer">Google Patents: Persistence of Vision Display Device (US20180200618A1)</a>
+          </li>
+          <li>
+            <a href="https://hades.mech.northwestern.edu/index.php/Persistence-of-Vision_Display" target="_blank" rel="noopener noreferrer">Northwestern Mechatronics Wiki: Persistence-of-Vision Display</a>
+          </li>
+          <li>
+            <a href="https://github.com/MooglyGuy/unsp" target="_blank" rel="noopener noreferrer">GitHub: Sunplus unSP Architecture Documentation</a>
+          </li>
+        </ul>
+      </section>
+
+    </article>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 - Devlog Serena Huel</p>
+  </footer>
+
+</body>
+</html>
