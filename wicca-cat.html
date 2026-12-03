@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wicca Cat | Devlog</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo">
+      <span class="icon">&#9881;</span> DEVLOG
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Back to Home</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <article class="card article-detail">
+      
+      <header class="article-header">
+        <span class="post-date">19/11/2026</span>
+        <h1>Wicca Cat: Diagnosing a Broken SMD Cat PCB with a Multimeter</h1>
+        
+        <div class="post-tags" style="margin-top: 1rem;">
+          <span class="tag">Electronics & Circuits</span>
+          <span class="tag">Basics</span>
+        </div>
+      </header>
+
+      <hr>
+
+      <section class="article-content">
+        <h2>The Challenge</h2>
+        <p>
+          Outside of the regular Hardware classes, my teacher handed me a custom cat-shaped Surface-Mount Device (SMD) PCB and asked me to figure out how it works and why this specific board wasn't turning on. Since I have no soldering experience yet and had never used a digital multimeter before, I had to start from scratch to diagnose the hardware.
+        </p>
+
+        <div class="article-image-container">
+          <img src="images/cat-back.jpg" alt="Back of the SMD cat PCB showing components and battery holder" class="article-img">
+          <span class="img-caption">Figure 1: The back of the SMD cat PCB with the coin-cell holder, switch, and control circuitry.</span>
+        </div>
+
+        <h2>How the Board Works</h2>
+        <p>
+          By inspecting the traces and components on the back of the fiberglass board, I mapped out the basic design:
+        </p>
+        <ul>
+          <li><strong>Power & Switch:</strong> A 3V CR2032 coin-cell battery slides into the round metal clip in the center, controlled by a tiny slide switch near the bottom-left paw.</li>
+          <li><strong>Glowing Eyes:</strong> Two reverse-mount LEDs sit behind cutouts on the head so light shines through the translucent board to illuminate the cat's eyes.</li>
+          <li><strong>Control Circuit:</strong> A small network of SMD resistors, transistors/capacitors, and an integrated circuit (IC) footprint manages the blinking/fading behavior.</li>
+        </ul>
+
+        <h2>My Troubleshooting Process</h2>
+        <p>
+          Without knowing how to solder yet, I picked up a digital multimeter to test whether electricity could actually flow through the board.
+        </p>
+        <p>
+          I set the dial to the <strong>resistance / continuity mode (Ω)</strong> and started probing different solder pads and traces across the board:
+        </p>
+        <ul>
+          <li><strong>Testing Traces & Switch:</strong> I measured resistance values around 12.5 Ω to 14.2 Ω across several points, confirming that the copper traces themselves were intact. However, when probing certain pads while toggling the switch, the reading stayed constant—showing me I was measuring a parallel path rather than directly across the switch contacts.</li>
+          <li><strong>Accidentally Lighting the LEDs:</strong> While probing near the cat's head in Ω mode without a battery inserted, the blue LEDs behind the eyes suddenly lit up! I discovered that a multimeter sends a small test voltage through its probes to measure resistance, which was enough to power the LEDs directly. This proved the LEDs themselves were not burned out.</li>
+        </ul>
+
+        <div class="article-image-container">
+          <img src="images/multimeter-test.jpg" alt="Testing the SMD cat PCB with multimeter probes lighting up the blue LEDs" class="article-img">
+          <span class="img-caption">Figure 2: Probing the PCB in resistance (Ω) mode—the multimeter's test voltage was enough to light up the blue LEDs.</span>
+        </div>
+
+        <h2>What Is Actually Wrong with the Board?</h2>
+        <p>
+          Combining my visual inspection with my multimeter tests, I narrowed down why the board doesn't work on its own:
+        </p>
+        <ul>
+          <li><strong>Possibly missing 8-Pin IC Chip:</strong> On the cat's right cheek (just below the eye?), there is an empty rectangular footprint with bare silver solder pads where an 8-pin microchip is supposed to sit. Without this chip to control the circuit, power from the battery cannot drive the LEDs automatically.</li>
+        </ul>
+
+        <div class="learned-box">
+          <h3>What I Personally Did & Learned</h3>
+          <ul>
+            <li><strong>First Time Using a Multimeter:</strong> I learned the difference between measuring voltage (V) and resistance/continuity (Ω), how to plug in the COM and VΩ probes properly, and what readings like 1 / OL (open loop) mean.</li>
+            <li><strong>How Multimeters Test Components:</strong> Seeing the blue LEDs turn on while using the Ω setting taught me that multimeters actively push a small current through a circuit during resistance tests.</li>
+            <li><strong>Systematic Hardware Diagnosis:</strong> Even without soldering skills yet, I learned how to isolate working parts (the LEDs and copper traces) from missing hardware (the unpopulated IC footprint).</li>
+          </ul>
+        </div>
+
+        <h2>Next Steps</h2>
+        <p>
+          Now that I am guessing the LEDs work and the 8-pin chip is missing, my next step is to show my findings to my teacher, and learn how to solder.
+        </p>
+      </section>
+
+    </article>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 - Devlog Serena Huel</p>
+  </footer>
+
+</body>
+</html>
