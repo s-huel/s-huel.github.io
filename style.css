@@ -297,6 +297,25 @@ hr {
   object-fit: cover;
 }
 
+.learned-box {
+  background: rgba(255, 0, 242, 0.05);
+  border-left: 4px solid var(--accent);
+  padding: 1.2rem 1.5rem;
+  margin: 2rem 0;
+  border-radius: 0 8px 8px 0;
+}
+
+.learned-box h3 {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  margin-bottom: 0.6rem;
+}
+
+.learned-box ul {
+  margin: 0 0 0 1.2rem;
+}
+
 footer {
   text-align: center;
   padding: 2rem;

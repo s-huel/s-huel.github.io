@@ -66,6 +66,15 @@
           My next step will be breaking down the logic into smaller chunks: getting single-LED timing working first before combining all three into the main game loop.
         </p>
 
+        <div class="learned-box">
+          <h3>What I Personally Did & Learned</h3>
+            <ul>
+              <li><strong>Translating Ideas to Logic:</strong> I designed the state flow for the 3-LED slot machine on my own, mapping out how button states should trigger random outputs.</li>
+              <li><strong>Understanding Blocking Code:</strong> Through failing to get the LEDs to stop smoothly, I learned the difference between blocking functions time.sleep and non-blocking loops in embedded programming.</li>
+              <li><strong>Scoping Problems:</strong> I realized that building everything at once causes messy bugs; I learned to break hardware features into isolated sub-tests first.</li>
+            </ul>
+        </div>
+
         <h2>Sources</h2>
         <ul>
           <li>
